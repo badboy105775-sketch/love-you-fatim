@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Moto ❤️</title>
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600&display=swap');
+
+    body {
+        margin: 0;
+        padding: 0;
+        font-family: 'Poppins', sans-serif;
+        background: radial-gradient(circle at center, #ff9a9e, #fad0c4, #fad0c4);
+        height: 100vh;
+        overflow: hidden;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        color: #fff;
+        flex-direction: column;
+    }
+
+    .container {
+        max-width: 800px;
+        animation: fadeIn 2s ease-out forwards;
+        opacity: 0;
+    }
+
+    @keyframes fadeIn { to { opacity: 1; } }
+
+    h1 {
+        font-size: 4em;
+        font-family: 'Great Vibes', cursive;
+        margin-bottom: 0.2em;
+        text-shadow: 2px 2px 12px rgba(0,0,0,0.3);
+    }
+
+    p {
+        font-size: 1.5em;
+        font-weight: 400;
+        min-height: 3em;
+        margin-bottom: 2em;
+        white-space: pre-wrap;
+    }
+
+    .heart {
+        font-size: 2.5em;
+        color: #ff4b5c;
+        margin-bottom: 2em;
+        animation: heartbeat 1s infinite;
+    }
+
+    @keyframes heartbeat {
+        0%, 100% { transform: scale(1); }
+        50% { transform: scale(1.2); }
+    }
+
+    .button {
+        background-color: #ff4b5c;
+        border: none;
+        padding: 15px 40px;
+        font-size: 1.3em;
+        color: white;
+        border-radius: 50px;
+        cursor: pointer;
+        box-shadow: 0px 6px 15px rgba(0,0,0,0.2);
+        transition: transform 0.2s, background-color 0.2s;
+    }
+
+    .button:hover {
+        background-color: #ff758f;
+        transform: scale(1.1);
+    }
+
+    /* Floating hearts */
+    .heart-float {
+        position: absolute;
+        font-size: 2em;
+        animation: floatUp linear infinite;
+        pointer-events: none;
+        opacity: 0.8;
+    }
+
+    @keyframes floatUp {
+        0% { transform: translateY(0) scale(1); opacity: 0.8; }
+        100% { transform: translateY(-800px) scale(1.5); opacity: 0; }
+    }
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h1>For My Moto ❤️</h1>
+    <p id="message"></p>
+    <h1 class="heart">I LOVE YOU</h1>
+    <button class="button" id="startButton">Click to Open Your Surprise 🎵</button>
+</div>
+
+<!-- Hidden YouTube player for background music -->
+<iframe id="musicPlayer" style="display:none"
+    src="https://www.youtube.com/embed/XFOVXD1qttc?start=0&autoplay=1&loop=1&playlist=XFOVXD1qttc"
+    allow="autoplay"
+></iframe>
+
+<script>
+    // Typewriter message
+    const messageText = `Hey Moto 🐾 and Panda 🐼,\n\nEvery moment with you is magical.\nYou make my heart smile every day.\nI just wanted to tell you...\n\nI LOVE YOU ❤️ forever!`;
+    const messageEl = document.getElementById('message');
+    let index = 0;
+
+    function typeWriter() {
+        if (index < messageText.length) {
+            messageEl.innerHTML += messageText.charAt(index);
+            index++;
+            setTimeout(typeWriter, 70); // speed of typing
+        }
+    }
+
+    // Floating hearts effect
+    function createHeart() {
+        const heart = document.createElement('div');
+        heart.className = 'heart-float';
+        heart.innerHTML = '❤️';
+        heart.style.left = Math.random() * window.innerWidth + 'px';
+        heart.style.fontSize = (20 + Math.random() * 30) + 'px';
+        heart.style.animationDuration = (4 + Math.random() * 4) + 's';
+        document.body.appendChild(heart);
+        setTimeout(() => { document.body.removeChild(heart); }, 8000);
+    }
+
+    function startHearts() {
+        setInterval(createHeart, 500);
+    }
+
+    // Button to start music and typewriter
+    const startButton = document.getElementById('startButton');
+    const musicPlayer = document.getElementById('musicPlayer');
+
+    startButton.addEventListener('click', () => {
+        // Start typewriter
+        typeWriter();
+
+        // Start floating hearts
+        startHearts();
+
+        // Play music by making iframe visible for autoplay
+        musicPlayer.style.display = 'block';
+
+        // Hide button
+        startButton.style.display = 'none';
+    });
+</script>
+
+</body>
+</html>
